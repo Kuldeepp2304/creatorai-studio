@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Creator Onboarding — {{ SITE_NAME }}{% endblock %}
+
+{% block body %}
+<main class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="studio-card p-4 p-md-5">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+          <div>
+            <span class="badge text-bg-primary mb-2">Step 2 of 2: Creator Setup</span>
+            <h1 class="h3 fw-bold mb-1">Personalize Your AI Studio</h1>
+            <p class="text-muted-studio small mb-0">Tell us about your content so AI ideas, scripts, and SEO fit your exact audience.</p>
+          </div>
+          <img src="{% static 'images/logo.svg' %}" alt="" width="44" height="44">
+        </div>
+
+        <form method="post" action="{% url 'accounts:onboarding' %}" data-loading-form>
+          {% csrf_token %}
+          {% if form.errors %}
+            <div class="alert alert-danger small">Please review the highlighted fields below.</div>
+          {% endif %}
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="{{ form.niche.id_for_label }}" class="form-label">{{ form.niche.label }}</label>
+              {{ form.niche }}
+              {% if form.niche.errors %}<div class="text-danger small">{{ form.niche.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-md-6">
+              <label for="{{ form.primary_language.id_for_label }}" class="form-label">{{ form.primary_language.label }}</label>
+              {{ form.primary_language }}
+              {% if form.primary_language.errors %}<div class="text-danger small">{{ form.primary_language.errors.0 }}</div>{% endif %}
+            </div>
+
+            <div class="col-12">
+              <fieldset class="border border-studio rounded-3 p-3">
+                <legend class="float-none w-auto px-2 fs-6 fw-semibold mb-1">{{ form.platforms.label }}</legend>
+                <div class="d-flex flex-wrap gap-3">
+                  {% for checkbox in form.platforms %}
+                    <div class="form-check">
+                      {{ checkbox.tag }}
+                      <label class="form-check-label" for="{{ checkbox.id_for_label }}">{{ checkbox.choice_label }}</label>
+                    </div>
+                  {% endfor %}
+                </div>
+                {% if form.platforms.errors %}<div class="text-danger small mt-1">{{ form.platforms.errors.0 }}</div>{% endif %}
+              </fieldset>
+            </div>
+
+            <div class="col-12">
+              <label for="{{ form.target_audience.id_for_label }}" class="form-label">{{ form.target_audience.label }}</label>
+              {{ form.target_audience }}
+            </div>
+
+            <div class="col-12">
+              <fieldset class="border border-studio rounded-3 p-3">
+                <legend class="float-none w-auto px-2 fs-6 fw-semibold mb-1">{{ form.content_types.label }}</legend>
+                <div class="row g-2">
+                  {% for checkbox in form.content_types %}
+                    <div class="col-sm-6 col-md-4">
+                      <div class="form-check">
+                        {{ checkbox.tag }}
+                        <label class="form-check-label" for="{{ checkbox.id_for_label }}">{{ checkbox.choice_label }}</label>
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="col-md-4">
+              <label for="{{ form.preferred_duration.id_for_label }}" class="form-label">{{ form.preferred_duration.label }}</label>
+              {{ form.preferred_duration }}
+            </div>
+            <div class="col-md-4">
+              <label for="{{ form.content_style.id_for_label }}" class="form-label">{{ form.content_style.label }}</label>
+              {{ form.content_style }}
+            </div>
+            <div class="col-md-4">
+              <label for="{{ form.experience_level.id_for_label }}" class="form-label">{{ form.experience_level.label }}</label>
+              {{ form.experience_level }}
+            </div>
+
+            <div class="col-md-6">
+              <label for="{{ form.country.id_for_label }}" class="form-label">{{ form.country.label }}</label>
+              {{ form.country }}
+            </div>
+            <div class="col-12">
+              <label for="{{ form.bio.id_for_label }}" class="form-label">{{ form.bio.label }}</label>
+              {{ form.bio }}
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <a href="{% url 'dashboard:home' %}" class="btn btn-outline-secondary">Skip for now</a>
+            <button type="submit" class="btn btn-primary px-4" data-loading-text="Saving preferences...">Save &amp; Go to Dashboard</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

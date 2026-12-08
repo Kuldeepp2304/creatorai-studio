@@ -1,0 +1,50 @@
+{% extends "includes/app_shell.html" %}
+{% block title %}{{ project.title }} — {{ SITE_NAME }}{% endblock %}
+{% block app_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <span class="badge text-bg-primary mb-1">{{ project.folder_name }}</span>
+    <h1 class="h3 fw-bold mb-0">{{ project.title }}</h1>
+  </div>
+  <a href="{% url 'projects:index' %}" class="btn btn-outline-secondary btn-sm">Back to Projects</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="studio-card p-4">
+      <h2 class="h5 fw-bold mb-3">Edit Project</h2>
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="mb-2 {% if field.name == 'is_pinned' %}form-check{% endif %}">
+            {% if field.name == 'is_pinned' %}
+              {{ field }} <label for="{{ field.id_for_label }}" class="form-check-label">{{ field.label }}</label>
+            {% else %}
+              <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+              {{ field }}
+            {% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary w-100 mt-2">Save Changes</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-8 small">
+    <div class="studio-card p-4 mb-3">
+      <h2 class="h5 fw-bold mb-2">Linked Ideas ({{ ideas.count }})</h2>
+      {% for i in ideas %}<div class="p-2 rounded bg-elevated mb-1">{{ i.title }}</div>{% empty %}<p class="text-muted-studio mb-0">No ideas linked to this project yet.</p>{% endfor %}
+    </div>
+    <div class="studio-card p-4 mb-3">
+      <h2 class="h5 fw-bold mb-2">Linked Scripts ({{ scripts.count }})</h2>
+      {% for s in scripts %}<div class="p-2 rounded bg-elevated mb-1 d-flex justify-content-between"><span>{{ s.title }}</span><a href="{% url 'script_studio:detail' s.id %}">Open</a></div>{% empty %}<p class="text-muted-studio mb-0">No scripts linked yet.</p>{% endfor %}
+    </div>
+    <div class="studio-card p-4 mb-3">
+      <h2 class="h5 fw-bold mb-2">Linked SEO &amp; Captions</h2>
+      <p class="mb-1"><strong>SEO Packages:</strong> {{ seo_results.count }}</p>
+      <p class="mb-1"><strong>Captions:</strong> {{ captions_list.count }}</p>
+      <p class="mb-1"><strong>Thumbnails:</strong> {{ thumbnails.count }}</p>
+      <p class="mb-0"><strong>Calendars:</strong> {{ calendars.count }}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

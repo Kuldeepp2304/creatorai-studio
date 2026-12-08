@@ -1,0 +1,91 @@
+{% extends "includes/app_shell.html" %}
+
+{% block title %}Settings — {{ SITE_NAME }}{% endblock %}
+
+{% block app_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Settings &amp; Configuration</h1>
+    <p class="text-muted-studio mb-0">Manage your account, appearance theme, password, and API setup status.</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="studio-card p-4 mb-4">
+      <h2 class="h5 fw-bold mb-3">Account Information</h2>
+      <form method="post" action="{% url 'accounts:settings' %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="update_account">
+        <div class="mb-3">
+          <label for="{{ account_form.full_name.id_for_label }}" class="form-label">Full Name</label>
+          {{ account_form.full_name }}
+        </div>
+        <div class="mb-3">
+          <label for="{{ account_form.email.id_for_label }}" class="form-label">Email Address</label>
+          {{ account_form.email }}
+          {% if account_form.email.errors %}<div class="text-danger small">{{ account_form.email.errors.0 }}</div>{% endif %}
+        </div>
+        <div class="mb-3">
+          <label for="{{ account_form.preferred_theme.id_for_label }}" class="form-label">Saved Theme Preference</label>
+          {{ account_form.preferred_theme }}
+        </div>
+        <button type="submit" class="btn btn-primary">Save Account Changes</button>
+      </form>
+    </div>
+
+    <div class="studio-card p-4">
+      <h2 class="h5 fw-bold mb-2">Instant Browser Theme</h2>
+      <p class="small text-muted-studio mb-3">Switch between Light, Dark, or your computer's automatic theme at any time.</p>
+      <div class="btn-group w-100" role="group" aria-label="Color theme mode">
+        <button type="button" class="btn btn-outline-primary" data-theme-option="system"><i class="bi bi-laptop me-1"></i>System</button>
+        <button type="button" class="btn btn-outline-primary" data-theme-option="light"><i class="bi bi-sun me-1"></i>Light</button>
+        <button type="button" class="btn btn-outline-primary" data-theme-option="dark"><i class="bi bi-moon-stars me-1"></i>Dark</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="studio-card p-4 mb-4">
+      <h2 class="h5 fw-bold mb-3">Change Password</h2>
+      <form method="post" action="{% url 'accounts:settings' %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="change_password">
+        {% for field in password_form %}
+        <div class="mb-3">
+          <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors.0 }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-outline-primary">Update Password</button>
+      </form>
+    </div>
+
+    <div class="studio-card p-4">
+      <h2 class="h5 fw-bold mb-3">System Connection Status</h2>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item bg-transparent px-0 d-flex justify-content-between align-items-center">
+          <span>Google Gemini AI</span>
+          {% if GEMINI_CONFIGURED %}
+            <span class="badge text-bg-success">Connected</span>
+          {% else %}
+            <span class="badge text-bg-warning">Not Configured</span>
+          {% endif %}
+        </li>
+        <li class="list-group-item bg-transparent px-0 d-flex justify-content-between align-items-center">
+          <span>Database Mode</span>
+          {% if USING_TEMPORARY_SQLITE_FALLBACK %}
+            <span class="badge text-bg-warning">Temporary SQLite Fallback</span>
+          {% else %}
+            <span class="badge text-bg-success">MySQL Connected</span>
+          {% endif %}
+        </li>
+      </ul>
+      <p class="small text-muted-studio mt-3 mb-0">
+        Need help connecting Gemini API or MySQL? Open <code>README.md</code> in your project folder for step-by-step beginner instructions.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

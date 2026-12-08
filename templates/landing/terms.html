@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Terms and Conditions — {{ SITE_NAME }}{% endblock %}
+{% block body %}
+{% include "includes/public_nav.html" %}
+<main class="container py-5" style="max-width: 860px;">
+  <h1 class="h2 fw-bold mb-3">Terms and Conditions</h1>
+  <div class="studio-card p-4">
+    <p>By using {{ SITE_NAME }}, you agree to use AI-generated content responsibly and in compliance with YouTube, Instagram, and Facebook community guidelines.</p>
+    <p>AI suggestions (including titles, keywords, and trend angles) are informational creative aids and do not guarantee specific views, rankings, or monetization outcomes.</p>
+    <p class="mb-0">You retain full ownership of your saved scripts, ideas, and projects.</p>
+  </div>
+</main>
+{% include "includes/public_footer.html" %}
+{% endblock %}

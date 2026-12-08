@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ developer.name }} — {{ developer.role }} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Meet {{ developer.name }}, the {{ developer.role }} who designed and built {{ SITE_NAME }} using HTML5, CSS3, JavaScript, Python, Django, MySQL, and Google Gemini AI.{% endblock %}
+
+{% block body %}
+{% include "includes/public_nav.html" %}
+
+<main class="py-5 hero-grid-backdrop">
+  <div class="container" style="max-width: 1060px;">
+
+    <!-- 1. Hero Developer Profile Card -->
+    <section class="dev-hero-card p-4 p-md-5 mb-5" aria-label="Developer introduction">
+      <div class="row align-items-center g-4">
+        <div class="col-md-auto text-center">
+          <div class="dev-avatar-frame mx-auto">
+            <img
+              src="{% static developer.photo_static %}"
+              alt="Portrait of {{ developer.name }}, {{ developer.role }}"
+              width="230"
+              height="230"
+              fetchpriority="high"
+              class="dev-avatar-img"
+            >
+          </div>
+        </div>
+        <div class="col-md">
+          <div class="d-flex flex-wrap gap-2 mb-3 justify-content-center justify-content-md-start">
+            <span class="dev-glass-pill">
+              <i class="bi bi-code-slash text-info"></i>
+              <span>{{ developer.badge }}</span>
+            </span>
+          </div>
+          <h1 class="display-5 fw-bold mb-1 text-center text-md-start text-white">{{ developer.name }}</h1>
+          <p class="fs-5 fw-medium mb-3 text-center text-md-start" style="color: #93C5FD;">{{ developer.role }}</p>
+          <p class="mb-4 text-center text-md-start" style="color: #CBD5E1; max-inline-size: 620px;">
+            Building intelligent, practical, and user-friendly web applications that bring together modern web engineering and Artificial Intelligence.
+          </p>
+          <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start">
+            <a href="mailto:{{ developer.email }}" class="btn btn-primary px-3 py-2">
+              <i class="bi bi-envelope-fill me-2"></i>Contact via Email
+            </a>
+            <a href="{{ developer.github }}" target="_blank" rel="noopener noreferrer" class="dev-social-btn">
+              <i class="bi bi-github"></i><span>GitHub</span>
+            </a>
+            <a href="{{ developer.linkedin }}" target="_blank" rel="noopener noreferrer" class="dev-social-btn">
+              <i class="bi bi-linkedin"></i><span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Me & Project Overview -->
+    <div class="row g-4 mb-5">
+      <section class="col-lg-6" aria-labelledby="about-me-heading">
+        <div class="studio-card p-4 p-md-5 h-100">
+          <span class="pill-tag mb-3"><i class="bi bi-person-badge text-primary"></i> About Me</span>
+          <h2 id="about-me-heading" class="h3 fw-bold mb-3">AI &amp; Web Developer</h2>
+          <p class="text-muted-studio">
+            Hi, I'm <strong>{{ developer.name }}</strong>, an AI &amp; Web Developer passionate about building intelligent, modern, and user-friendly digital experiences.
+          </p>
+          <p class="text-muted-studio">
+            I enjoy exploring Artificial Intelligence, full-stack web technologies, and practical problem-solving to build applications that feel intuitive and genuinely useful in day-to-day workflows.
+          </p>
+          <p class="text-muted-studio mb-0">
+            <strong>{{ developer.project_name }}</strong> reflects my focus on AI-powered creativity, structured backend architecture, and clean user interfaces — turning creative ideas into interactive digital solutions while continuously learning and experimenting with new technologies.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. About Project Section -->
+      <section class="col-lg-6" aria-labelledby="about-project-heading">
+        <div class="studio-card p-4 p-md-5 h-100">
+          <span class="pill-tag mb-3"><i class="bi bi-rocket-takeoff text-primary"></i> Featured Project</span>
+          <h2 id="about-project-heading" class="h3 fw-bold mb-3">{{ developer.project_name }}</h2>
+          <dl class="row small mb-3">
+            <dt class="col-sm-4 text-muted-studio">Project Name</dt>
+            <dd class="col-sm-8 fw-semibold">{{ developer.project_name }}</dd>
+            <dt class="col-sm-4 text-muted-studio">Project Creator</dt>
+            <dd class="col-sm-8 fw-semibold">{{ developer.name }}</dd>
+            <dt class="col-sm-4 text-muted-studio">Developer Role</dt>
+            <dd class="col-sm-8 fw-semibold">{{ developer.role }}</dd>
+          </dl>
+          <p class="small text-muted-studio mb-2">
+            <strong>Project Overview:</strong> {{ developer.project_name }} is a full-stack AI content creation SaaS platform built for YouTube, Instagram, and Facebook creators to brainstorm, script, optimize SEO, design thumbnail plans, schedule calendars, and analyze post performance in one workspace.
+          </p>
+          <p class="small text-muted-studio mb-0">
+            <strong>Project Purpose:</strong> Instead of switching between disconnected notes and generic chat tools, creators get a personalized workflow connected to their niche, language, and audience — backed by Django, MySQL, and the Google Gemini API.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. Implemented Features Showcase (Extracted from Real Codebase) -->
+    <section class="mb-5" aria-labelledby="project-features-heading">
+      <div class="text-center mb-4">
+        <span class="pill-tag mb-2"><i class="bi bi-grid text-primary"></i> What's Built Inside</span>
+        <h2 id="project-features-heading" class="h3 fw-bold mb-1">Key Features of {{ developer.project_name }}</h2>
+        <p class="text-muted-studio small mb-0">Core modules implemented across the Django workspace.</p>
+      </div>
+      <div class="row g-3">
+        {% for feat in implemented_features %}
+        <div class="col-md-6 col-lg-4">
+          <div class="studio-card studio-card-hover p-4 h-100">
+            <div class="feature-icon-grad mb-3"><i class="bi {{ feat.icon }}"></i></div>
+            <h3 class="h6 fw-bold mb-1">{{ feat.title }}</h3>
+            <p class="small text-muted-studio mb-0">{{ feat.desc }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 5. Technology Stack Showcase (Confirmed Codebase Technologies Only) -->
+    <section class="mb-5" aria-labelledby="tech-stack-heading">
+      <div class="text-center mb-4">
+        <span class="pill-tag mb-2"><i class="bi bi-cpu text-primary"></i> Architecture</span>
+        <h2 id="tech-stack-heading" class="h3 fw-bold mb-1">Technology Stack</h2>
+        <p class="text-muted-studio small mb-0">Core technologies powering {{ developer.project_name }}.</p>
+      </div>
+      <div class="row g-3">
+        {% for tech in tech_stack %}
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="dev-tech-card h-100">
+            <div class="feature-icon-grad mb-2"><i class="bi {{ tech.icon }}"></i></div>
+            <div class="fw-bold">{{ tech.name }}</div>
+            <div class="small text-primary fw-medium mb-1">{{ tech.category }}</div>
+            <div class="small text-muted-studio">{{ tech.detail }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 6. Contact & Connect Section -->
+    <section class="studio-card p-4 p-md-5" aria-labelledby="connect-heading">
+      <div class="text-center mb-4">
+        <span class="pill-tag mb-2"><i class="bi bi-send text-primary"></i> Get In Touch</span>
+        <h2 id="connect-heading" class="h3 fw-bold mb-1">Contact &amp; Connect</h2>
+        <p class="text-muted-studio small mb-0">Reach out via email or connect on GitHub and LinkedIn.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <a href="mailto:{{ developer.email }}" class="dev-connect-card h-100" aria-label="Send email to {{ developer.name }}">
+            <div class="feature-icon-grad flex-shrink-0"><i class="bi bi-envelope-fill"></i></div>
+            <div class="min-w-0">
+              <div class="fw-bold">Email</div>
+              <div class="small text-muted-studio text-truncate">{{ developer.email }}</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4">
+          <a href="{{ developer.github }}" target="_blank" rel="noopener noreferrer" class="dev-connect-card h-100" aria-label="Visit {{ developer.name }} on GitHub">
+            <div class="feature-icon-grad flex-shrink-0"><i class="bi bi-github"></i></div>
+            <div class="min-w-0">
+              <div class="fw-bold">GitHub <i class="bi bi-box-arrow-up-right small ms-1"></i></div>
+              <div class="small text-muted-studio text-truncate">github.com/kuldeepp2304</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4">
+          <a href="{{ developer.linkedin }}" target="_blank" rel="noopener noreferrer" class="dev-connect-card h-100" aria-label="Visit {{ developer.name }} on LinkedIn">
+            <div class="feature-icon-grad flex-shrink-0"><i class="bi bi-linkedin"></i></div>
+            <div class="min-w-0">
+              <div class="fw-bold">LinkedIn <i class="bi bi-box-arrow-up-right small ms-1"></i></div>
+              <div class="small text-muted-studio text-truncate">linkedin.com/in/parmar-kuldeep</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+{% include "includes/public_footer.html" %}
+{% endblock %}

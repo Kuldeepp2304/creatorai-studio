@@ -1,0 +1,90 @@
+{% extends "includes/app_shell.html" %}
+
+{% block title %}{{ calendar_obj.title }} — {{ SITE_NAME }}{% endblock %}
+
+{% block app_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <span class="badge text-bg-primary mb-1">{{ calendar_obj.get_plan_type_display }}</span>
+    <h1 class="h3 fw-bold mb-0">{{ calendar_obj.title }}</h1>
+    <div class="small text-muted-studio">{{ calendar_obj.start_date|date:"M d, Y" }} &rarr; {{ calendar_obj.end_date|date:"M d, Y" }}</div>
+  </div>
+  <a href="{% url 'content_calendar:index' %}" class="btn btn-outline-secondary btn-sm">All Calendars</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="studio-card p-4">
+      <h2 class="h5 fw-bold mb-3">Add Scheduled Entry</h2>
+      <form method="post" action="{% url 'content_calendar:detail' calendar_obj.id %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_entry">
+        {% for field in entry_form %}
+          <div class="mb-2">
+            <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+            {{ field }}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary w-100 mt-2">Add Entry</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="studio-card p-4">
+      <h2 class="h5 fw-bold mb-3">Schedule ({{ entries.count }} entries)</h2>
+      <div class="table-responsive">
+        <table class="table align-middle small">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Topic &amp; Hook</th>
+              <th>Platform</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for entry in entries %}
+            <tr>
+              <td class="text-nowrap">
+                <form method="post" action="{% url 'content_calendar:detail' calendar_obj.id %}" class="d-flex flex-column gap-1">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="update_status">
+                  <input type="hidden" name="entry_id" value="{{ entry.id }}">
+                  <input type="date" name="entry_date" value="{{ entry.entry_date|date:'Y-m-d' }}" class="form-control form-control-sm" style="min-block-size: 32px;">
+              </td>
+              <td>
+                <div class="fw-semibold">{{ entry.topic }}</div>
+                <div class="text-muted-studio">{{ entry.content_type }}{% if entry.hook %} &middot; {{ entry.hook|truncatechars:70 }}{% endif %}</div>
+              </td>
+              <td>{{ entry.get_platform_display }}</td>
+              <td>
+                  <select name="status" class="form-select form-select-sm" style="min-block-size: 32px;">
+                    {% for val, label in status_choices %}
+                      <option value="{{ val }}" {% if entry.status == val %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                  <button type="submit" class="btn btn-sm btn-outline-primary mt-1">Update</button>
+                </form>
+              </td>
+              <td>
+                <div class="d-flex gap-1">
+                  <a href="{% url 'content_calendar:edit_entry' entry.id %}" class="btn btn-sm btn-outline-primary" title="Edit"><i class="bi bi-pencil"></i></a>
+                  <form method="post" action="{% url 'content_calendar:delete_entry' entry.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center text-muted-studio py-4">No entries yet. Add your first scheduled post on the left.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

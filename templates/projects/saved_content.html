@@ -1,0 +1,111 @@
+{% extends "includes/app_shell.html" %}
+{% block title %}Saved Content — {{ SITE_NAME }}{% endblock %}
+{% block app_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1"><i class="bi bi-bookmark-check text-primary me-2"></i>Saved Content Library</h1>
+    <p class="text-muted-studio mb-0">Search and manage all saved ideas, scripts, SEO packages, captions, hashtags, and thumbnails.</p>
+  </div>
+</div>
+
+<div class="studio-card p-3 mb-4">
+  <search>
+    <form method="get" class="row g-2 align-items-center">
+      <div class="col-md-6">
+        <input type="search" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Search all saved content..." style="min-block-size: 38px;">
+      </div>
+      <div class="col-md-4">
+        <select name="type" class="form-select form-select-sm" style="min-block-size: 38px;">
+          <option value="all" {% if content_type == 'all' %}selected{% endif %}>All Content Types</option>
+          <option value="ideas" {% if content_type == 'ideas' %}selected{% endif %}>Ideas</option>
+          <option value="scripts" {% if content_type == 'scripts' %}selected{% endif %}>Scripts</option>
+          <option value="seo" {% if content_type == 'seo' %}selected{% endif %}>SEO Packages</option>
+          <option value="captions" {% if content_type == 'captions' %}selected{% endif %}>Captions</option>
+          <option value="hashtags" {% if content_type == 'hashtags' %}selected{% endif %}>Hashtags</option>
+          <option value="thumbnails" {% if content_type == 'thumbnails' %}selected{% endif %}>Thumbnails</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-primary btn-sm w-100">Apply</button>
+      </div>
+    </form>
+  </search>
+</div>
+
+<div class="d-grid gap-4 small">
+  {% if ideas %}
+  <section class="studio-card p-4">
+    <h2 class="h5 fw-bold mb-3">Saved Ideas</h2>
+    {% for i in ideas %}
+      <div class="d-flex justify-content-between align-items-center p-2 rounded bg-elevated mb-2">
+        <div><strong>{{ i.title }}</strong> &middot; <span class="text-muted-studio">{{ i.get_platform_display }}</span></div>
+        <div class="d-flex gap-1">
+          <a href="{% url 'content_ideas:edit' i.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
+          <a href="{% url 'script_studio:index' %}?from_idea={{ i.id }}" class="btn btn-sm btn-soft-primary">Script</a>
+        </div>
+      </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if scripts %}
+  <section class="studio-card p-4">
+    <h2 class="h5 fw-bold mb-3">Scripts</h2>
+    {% for s in scripts %}
+      <div class="d-flex justify-content-between align-items-center p-2 rounded bg-elevated mb-2">
+        <div><strong>{{ s.title }}</strong> &middot; <span class="text-muted-studio">{{ s.get_script_format_display }} ({{ s.duration }})</span></div>
+        <a href="{% url 'script_studio:detail' s.id %}" class="btn btn-sm btn-outline-primary">Open</a>
+      </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if seo_results %}
+  <section class="studio-card p-4">
+    <h2 class="h5 fw-bold mb-3">SEO Packages</h2>
+    {% for s in seo_results %}
+      <div class="d-flex justify-content-between align-items-center p-2 rounded bg-elevated mb-2">
+        <div><strong>{{ s.topic }}</strong> &middot; <span class="text-muted-studio">{{ s.get_platform_display }}</span></div>
+        <a href="{% url 'seo_studio:index' %}?platform={{ s.platform }}" class="btn btn-sm btn-outline-primary">View</a>
+      </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if captions_list %}
+  <section class="studio-card p-4">
+    <h2 class="h5 fw-bold mb-3">Captions</h2>
+    {% for c in captions_list %}
+      <div class="d-flex justify-content-between align-items-center p-2 rounded bg-elevated mb-2">
+        <div><strong>{{ c.topic }}</strong> &middot; <span class="text-muted-studio">{{ c.selected_caption|truncatechars:80 }}</span></div>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-copy-text="{{ c.selected_caption }}">Copy</button>
+      </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if hashtags_list %}
+  <section class="studio-card p-4">
+    <h2 class="h5 fw-bold mb-3">Hashtag Sets</h2>
+    {% for h in hashtags_list %}
+      <div class="d-flex justify-content-between align-items-center p-2 rounded bg-elevated mb-2">
+        <div><strong>{{ h.topic }}</strong> &middot; <span class="text-muted-studio">{{ h.all_hashtags_text|truncatechars:90 }}</span></div>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-copy-text="{{ h.all_hashtags_text }}">Copy</button>
+      </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if thumbnails %}
+  <section class="studio-card p-4">
+    <h2 class="h5 fw-bold mb-3">Thumbnail Concepts</h2>
+    {% for t in thumbnails %}
+      <div class="d-flex justify-content-between align-items-center p-2 rounded bg-elevated mb-2">
+        <div><strong>{{ t.topic }}</strong> &middot; <span class="text-muted-studio">{{ t.selected_headline }}</span></div>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-copy-text="{{ t.image_prompt }}">Copy Prompt</button>
+      </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

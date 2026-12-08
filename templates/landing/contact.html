@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Contact — {{ SITE_NAME }}{% endblock %}
+{% block body %}
+{% include "includes/public_nav.html" %}
+<main class="container py-5" style="max-width: 680px;">
+  <h1 class="display-6 fw-bold mb-2">Contact Us</h1>
+  <p class="text-muted-studio mb-4">Have a question or suggestion? Send us a message below.</p>
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+  <div class="studio-card p-4 p-md-5">
+    <form method="post" action="{% url 'dashboard:contact' %}">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="contact-name" class="form-label">Your Name</label>
+        <input type="text" id="contact-name" name="name" class="form-control" autocomplete="name" required>
+      </div>
+      <div class="mb-3">
+        <label for="contact-email" class="form-label">Email Address</label>
+        <input type="email" id="contact-email" name="email" class="form-control" autocomplete="email" required>
+      </div>
+      <div class="mb-3">
+        <label for="contact-message" class="form-label">Message</label>
+        <textarea id="contact-message" name="message" class="form-control" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+  </div>
+</main>
+{% include "includes/public_footer.html" %}
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "includes/app_shell.html" %}
+
+{% block title %}AI Caption Generator — {{ SITE_NAME }}{% endblock %}
+
+{% block app_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1"><i class="bi bi-chat-quote text-primary me-2"></i>AI Caption Generator</h1>
+    <p class="text-muted-studio mb-0">Generate multiple caption options, hashtags, CTAs, and emoji suggestions in 8 styles.</p>
+  </div>
+  <a href="{% url 'captions:hashtags' %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-hash me-1"></i>Hashtag Generator</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="studio-card p-4">
+      <h2 class="h5 fw-bold mb-3">Caption Details</h2>
+      <form method="post" action="{% url 'captions:index' %}" data-loading-form>
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-2">
+          <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+          {{ field }}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary w-100 mt-2" data-loading-text="Writing captions...">
+          <i class="bi bi-stars me-1"></i> Generate Captions
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    {% for item in captions_list %}
+      <article class="studio-card p-4 mb-3">
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+          <div>
+            <span class="badge text-bg-primary">{{ item.get_platform_display }}</span>
+            <span class="badge text-bg-secondary">{{ item.get_style_display }}</span>
+            <h3 class="h5 fw-bold mt-2 mb-0">{{ item.topic }}</h3>
+          </div>
+          <div class="d-flex gap-1">
+            <a href="{% url 'captions:edit' item.id %}" class="btn btn-sm btn-outline-primary" title="Edit"><i class="bi bi-pencil"></i></a>
+            <form method="post" action="{% url 'captions:delete' item.id %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </div>
+        </div>
+
+        {% if item.selected_caption %}
+          <div class="p-3 rounded-3 bg-elevated small mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <strong>Saved Caption:</strong>
+              <button type="button" class="btn btn-sm btn-link p-0" data-copy-text="{{ item.selected_caption }}">Copy</button>
+            </div>
+            <div style="white-space: pre-wrap;">{{ item.selected_caption }}</div>
+          </div>
+        {% endif %}
+
+        {% if item.caption_options %}
+          <div class="small mb-2"><strong>All Generated Options:</strong></div>
+          <div class="d-grid gap-2 mb-3">
+            {% for opt in item.caption_options %}
+              <div class="p-2 rounded-2 border border-studio small d-flex justify-content-between align-items-start gap-2">
+                <span style="white-space: pre-wrap;">{{ opt }}</span>
+                <button type="button" class="btn btn-sm btn-outline-secondary flex-shrink-0" data-copy-text="{{ opt }}"><i class="bi bi-clipboard"></i></button>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="small text-muted-studio">
+          <div><strong>Hashtags:</strong> {{ item.hashtags|join:" " }}</div>
+          <div><strong>CTAs:</strong> {{ item.cta_suggestions|join:" · " }}</div>
+          <div><strong>Emojis:</strong> {{ item.emoji_suggestions|join:" " }}</div>
+        </div>
+      </article>
+    {% empty %}
+      <div class="studio-card p-5 text-center">
+        <i class="bi bi-chat-quote fs-1 text-primary mb-2 d-inline-block"></i>
+        <h3 class="h5 fw-bold">No Captions Yet</h3>
+        <p class="text-muted-studio small mb-0">Fill out the caption details on the left to generate multiple options.</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

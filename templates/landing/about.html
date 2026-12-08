@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}About — {{ SITE_NAME }}{% endblock %}
+{% block body %}
+{% include "includes/public_nav.html" %}
+<main class="container py-5" style="max-width: 980px;">
+  <div class="row align-items-center g-4 mb-5">
+    <div class="col-lg-6">
+      <span class="pill-tag mb-2"><i class="bi bi-stars text-primary"></i> Our Mission</span>
+      <h1 class="display-6 fw-bold mb-3">About {{ SITE_NAME }}</h1>
+      <p class="lead text-muted-studio mb-4">{{ SITE_TAGLINE }}</p>
+      <div class="studio-card p-4">
+        <p>CreatorAI Studio is an all-in-one content creation platform built to help solo creators, educators, storytellers, and small teams plan, script, optimize, and manage content for YouTube, Instagram, and Facebook.</p>
+        <p class="mb-0">Instead of juggling disconnected notes, spreadsheets, and generic chat boxes, CreatorAI Studio connects your creator profile directly to specialized idea, script, SEO, caption, thumbnail, calendar, and analytics tools.</p>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="artwork-frame p-2">
+        <img src="{% static 'images/creator-seo-analytics.svg' %}" alt="CreatorAI Studio analytics and growth overview" width="600" height="400" fetchpriority="high" class="rounded-4">
+      </div>
+    </div>
+  </div>
+
+  <!-- Meet the Developer Section -->
+  <section class="dev-hero-card p-4 p-md-5" aria-labelledby="meet-developer-heading">
+    <div class="row align-items-center g-4">
+      <div class="col-sm-auto text-center">
+        <div class="dev-avatar-sm mx-auto">
+          <img
+            src="{% static developer.photo_static %}"
+            alt="Portrait of {{ developer.name }}"
+            width="96"
+            height="96"
+            loading="lazy"
+            class="dev-avatar-img"
+          >
+        </div>
+      </div>
+      <div class="col-sm">
+        <span class="dev-glass-pill mb-2"><i class="bi bi-code-slash text-info"></i> Meet the Developer</span>
+        <h2 id="meet-developer-heading" class="h4 fw-bold text-white mb-1">{{ developer.name }}</h2>
+        <p class="small mb-2" style="color: #93C5FD;">{{ developer.role }} &middot; {{ developer.badge }}</p>
+        <p class="small mb-3" style="color: #CBD5E1;">
+          Passionate about building intelligent, modern, and user-friendly digital experiences using AI, Python, Django, MySQL, and modern web technologies.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{% url 'dashboard:developer' %}" class="btn btn-primary btn-sm px-3">View Developer Profile</a>
+          <a href="mailto:{{ developer.email }}" class="dev-social-btn py-1 px-3 small"><i class="bi bi-envelope"></i> Email</a>
+          <a href="{{ developer.github }}" target="_blank" rel="noopener noreferrer" class="dev-social-btn py-1 px-3 small"><i class="bi bi-github"></i> GitHub</a>
+          <a href="{{ developer.linkedin }}" target="_blank" rel="noopener noreferrer" class="dev-social-btn py-1 px-3 small"><i class="bi bi-linkedin"></i> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% include "includes/public_footer.html" %}
+{% endblock %}

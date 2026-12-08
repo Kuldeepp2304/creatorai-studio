@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" fill="none">
+  <defs>
+    <linearGradient id="scBg" x1="0" y1="0" x2="600" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="scAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6C4CE8"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <filter id="scShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="600" height="400" rx="28" fill="url(#scBg)"/>
+
+  <g filter="url(#scShadow)">
+    <rect x="76" y="48" width="320" height="304" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="104" y="76" width="110" height="22" rx="11" fill="url(#scAccent)"/>
+    <rect x="120" y="84" width="78" height="6" rx="3" fill="#FFFFFF"/>
+    <rect x="104" y="116" width="248" height="12" rx="6" fill="#1E293B"/>
+    <rect x="104" y="142" width="264" height="8" rx="4" fill="#94A3B8" fill-opacity="0.7"/>
+    <rect x="104" y="158" width="230" height="8" rx="4" fill="#94A3B8" fill-opacity="0.7"/>
+
+    <rect x="104" y="186" width="264" height="64" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <rect x="120" y="200" width="64" height="16" rx="8" fill="#EDE9FE"/>
+    <rect x="130" y="206" width="44" height="4" rx="2" fill="#6C4CE8"/>
+    <rect x="120" y="226" width="214" height="7" rx="3.5" fill="#475569" fill-opacity="0.7"/>
+    <rect x="120" y="238" width="170" height="6" rx="3" fill="#94A3B8" fill-opacity="0.7"/>
+
+    <rect x="104" y="264" width="264" height="64" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <rect x="120" y="278" width="64" height="16" rx="8" fill="#DBEAFE"/>
+    <rect x="130" y="284" width="44" height="4" rx="2" fill="#3B82F6"/>
+    <rect x="120" y="304" width="224" height="7" rx="3.5" fill="#475569" fill-opacity="0.7"/>
+    <rect x="120" y="316" width="150" height="6" rx="3" fill="#94A3B8" fill-opacity="0.7"/>
+  </g>
+
+  <g filter="url(#scShadow)">
+    <rect x="364" y="114" width="170" height="156" rx="18" fill="#0F172A"/>
+    <rect x="364" y="114" width="170" height="34" rx="12" fill="url(#scAccent)"/>
+    <path d="M384 114L398 148M418 114L432 148M452 114L466 148M486 114L500 148" stroke="#FFFFFF" stroke-width="8" stroke-opacity="0.9"/>
+    <circle cx="449" cy="206" r="28" fill="#1E293B" stroke="#6C4CE8" stroke-width="2.5"/>
+    <path d="M442 195L462 206L442 217V195Z" fill="#FFFFFF"/>
+  </g>
+</svg>

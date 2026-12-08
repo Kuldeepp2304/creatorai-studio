@@ -1,0 +1,51 @@
+{% load static %}
+<footer class="bg-surface border-top border-studio py-5 mt-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a class="d-flex align-items-center gap-2 fw-bold text-main mb-2" href="{% url 'dashboard:landing' %}">
+          <img src="{% static 'images/logo.svg' %}" alt="" width="30" height="30">
+          <span>{{ SITE_NAME }}</span>
+        </a>
+        <p class="text-muted-studio small mb-2">{{ SITE_TAGLINE }}</p>
+        <p class="text-muted-studio small mb-0">Built for YouTube, Instagram, and Facebook creators worldwide.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h2 class="h6 fw-bold mb-3">Platform</h2>
+        <ul class="list-unstyled small d-grid gap-2">
+          <li><a href="{% url 'dashboard:features' %}" class="text-muted-studio">Features</a></li>
+          <li><a href="{% url 'dashboard:pricing' %}" class="text-muted-studio">Pricing</a></li>
+          <li><a href="{% url 'dashboard:about' %}" class="text-muted-studio">About</a></li>
+          <li><a href="{% url 'dashboard:developer' %}" class="text-muted-studio">Developer Profile</a></li>
+          <li><a href="{% url 'dashboard:contact' %}" class="text-muted-studio">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h2 class="h6 fw-bold mb-3">Creator Tools</h2>
+        <ul class="list-unstyled small d-grid gap-2">
+          <li><a href="{% url 'content_ideas:index' %}" class="text-muted-studio">AI Idea Generator</a></li>
+          <li><a href="{% url 'script_studio:index' %}" class="text-muted-studio">AI Script Writer</a></li>
+          <li><a href="{% url 'seo_studio:index' %}" class="text-muted-studio">AI SEO Studio</a></li>
+          <li><a href="{% url 'content_calendar:index' %}" class="text-muted-studio">Content Calendar</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h2 class="h6 fw-bold mb-3">Legal &amp; Account</h2>
+        <ul class="list-unstyled small d-grid gap-2">
+          <li><a href="{% url 'dashboard:privacy' %}" class="text-muted-studio">Privacy Policy</a></li>
+          <li><a href="{% url 'dashboard:terms' %}" class="text-muted-studio">Terms &amp; Conditions</a></li>
+          <li><a href="{% url 'accounts:login' %}" class="text-muted-studio">Log In</a></li>
+          <li><a href="{% url 'accounts:register' %}" class="text-muted-studio">Create Free Account</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-studio my-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small text-muted-studio">
+      <span>&copy; {% now "Y" %} {{ SITE_NAME }}. All rights reserved.</span>
+      <span>
+        Designed &amp; Developed by
+        <a href="{% url 'dashboard:developer' %}" class="fw-semibold text-decoration-underline">Kuldeep Parmar</a>
+      </span>
+    </div>
+  </div>
+</footer>

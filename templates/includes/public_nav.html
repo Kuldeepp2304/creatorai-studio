@@ -1,0 +1,35 @@
+{% load static %}
+<header class="sticky-top glass-nav border-bottom border-studio">
+  <nav class="navbar navbar-expand-lg py-2" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-main" href="{% url 'dashboard:landing' %}">
+        <img src="{% static 'images/logo.svg' %}" alt="" width="34" height="34">
+        <span>{{ SITE_NAME }}</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#publicNavbar" aria-controls="publicNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="publicNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item"><a class="nav-link text-main fw-medium" href="{% url 'dashboard:landing' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link text-main fw-medium" href="{% url 'dashboard:features' %}">Features</a></li>
+          <li class="nav-item"><a class="nav-link text-main fw-medium" href="{% url 'dashboard:pricing' %}">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link text-main fw-medium" href="{% url 'dashboard:about' %}">About</a></li>
+          <li class="nav-item"><a class="nav-link text-main fw-medium" href="{% url 'dashboard:developer' %}">Developer</a></li>
+          <li class="nav-item"><a class="nav-link text-main fw-medium" href="{% url 'dashboard:contact' %}">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button id="quick-theme-toggle" type="button" class="btn btn-sm btn-outline-secondary" aria-label="Toggle light or dark theme">
+            <i class="bi bi-circle-half"></i>
+          </button>
+          {% if user.is_authenticated %}
+            <a href="{% url 'dashboard:home' %}" class="btn btn-primary btn-sm px-3">Open Dashboard</a>
+          {% else %}
+            <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary btn-sm px-3">Log In</a>
+            <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-sm px-3">Start Creating Free</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,180 @@
+{% extends "includes/app_shell.html" %}
+{% load static %}
+
+{% block title %}Dashboard — {{ SITE_NAME }}{% endblock %}
+
+{% block app_content %}
+<!-- Studio Hero Welcome Banner -->
+<section class="studio-banner p-4 mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <span class="pill-tag mb-2"><i class="bi bi-stars text-primary"></i> Creator Studio Workspace</span>
+      <h1 class="h3 fw-bold mb-1">Welcome back, {{ user.get_display_name }}</h1>
+      <p class="text-muted-studio mb-3">
+        {% if profile.niche %}
+          Niche: <strong>{{ profile.niche }}</strong> &middot; Language: <strong>{{ profile.primary_language }}</strong> &middot; Style: <strong>{{ profile.get_content_style_display }}</strong>
+        {% else %}
+          <a href="{% url 'accounts:onboarding' %}">Complete your creator onboarding</a> to personalize AI outputs.
+        {% endif %}
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'ai_tools:assistant' %}" class="btn btn-primary btn-sm px-3">
+          <i class="bi bi-stars me-1"></i> Ask AI Assistant
+        </a>
+        <a href="{% url 'content_ideas:index' %}" class="btn btn-outline-primary btn-sm px-3">
+          <i class="bi bi-lightbulb me-1"></i> New Content Idea
+        </a>
+      </div>
+    </div>
+    <div class="col-lg-4 d-none d-lg-block text-end">
+      <img src="{% static 'images/dashboard-welcome-art.svg' %}" alt="CreatorAI Studio dashboard workflow visual" width="440" height="220" fetchpriority="high" class="img-fluid rounded-3" style="max-block-size: 145px; inline-size: auto;">
+    </div>
+  </div>
+</section>
+
+<!-- Quick Actions -->
+<section class="mb-4" aria-label="Quick actions">
+  <h2 class="h6 fw-bold text-uppercase text-muted-studio mb-2">Quick Actions</h2>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'content_ideas:index' %}" class="btn btn-soft-primary"><i class="bi bi-lightbulb me-1"></i>Generate Ideas</a>
+    <a href="{% url 'script_studio:index' %}" class="btn btn-soft-primary"><i class="bi bi-file-earmark-text me-1"></i>Write Script</a>
+    <a href="{% url 'seo_studio:index' %}" class="btn btn-soft-primary"><i class="bi bi-graph-up-arrow me-1"></i>Optimize SEO</a>
+    <a href="{% url 'captions:index' %}" class="btn btn-soft-primary"><i class="bi bi-chat-quote me-1"></i>Generate Caption</a>
+    <a href="{% url 'content_calendar:index' %}" class="btn btn-soft-primary"><i class="bi bi-calendar3 me-1"></i>Create Content Plan</a>
+    <a href="{% url 'ai_tools:multiplatform' %}" class="btn btn-soft-primary"><i class="bi bi-layers me-1"></i>Repurpose Content</a>
+  </div>
+</section>
+
+<!-- Real Database Statistics -->
+<section class="row g-3 mb-4" aria-label="Workspace statistics">
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card stat-card-accent">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <div class="small text-muted-studio">Saved Ideas</div>
+          <div class="fs-3 fw-bold">{{ total_ideas }}</div>
+        </div>
+        <div class="feature-icon-grad"><i class="bi bi-lightbulb"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card stat-card-accent">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <div class="small text-muted-studio">Generated Scripts</div>
+          <div class="fs-3 fw-bold">{{ total_scripts }}</div>
+        </div>
+        <div class="feature-icon-grad"><i class="bi bi-file-earmark-text"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card stat-card-accent">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <div class="small text-muted-studio">Saved Projects</div>
+          <div class="fs-3 fw-bold">{{ total_projects }}</div>
+        </div>
+        <div class="feature-icon-grad text-success"><i class="bi bi-folder2-open"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card stat-card-accent">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <div class="small text-muted-studio">AI Usage (This Month)</div>
+          <div class="fs-3 fw-bold">{{ subscription.monthly_ai_used }} / {{ subscription.monthly_ai_limit }}</div>
+        </div>
+        <div class="feature-icon-grad"><i class="bi bi-cpu"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="row g-4">
+  <!-- Recent Ideas & Scripts -->
+  <div class="col-lg-7">
+    <div class="studio-card p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-bold mb-0"><i class="bi bi-lightbulb text-primary me-2"></i>Recent Saved Ideas</h2>
+        <a href="{% url 'content_ideas:index' %}" class="small">View all</a>
+      </div>
+      {% for idea in recent_ideas %}
+        <div class="p-3 rounded-3 bg-elevated mb-2 d-flex justify-content-between align-items-start gap-2">
+          <div>
+            <div class="fw-semibold">{{ idea.title }}</div>
+            <div class="small text-muted-studio">{{ idea.get_platform_display }} &middot; {{ idea.created_at|date:"M d, Y" }}</div>
+          </div>
+          <a href="{% url 'script_studio:index' %}?from_idea={{ idea.id }}" class="btn btn-sm btn-outline-primary flex-shrink-0">Script It</a>
+        </div>
+      {% empty %}
+        <div class="text-center py-3">
+          <img src="{% static 'images/creator-shortform.svg' %}" alt="Generate ideas illustration" width="220" height="147" loading="lazy" class="rounded-3 mb-2">
+          <p class="small text-muted-studio mb-0">No saved ideas yet. <a href="{% url 'content_ideas:index' %}">Generate your first ideas</a>.</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="studio-card p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-bold mb-0"><i class="bi bi-file-earmark-text text-primary me-2"></i>Recent Scripts</h2>
+        <a href="{% url 'script_studio:index' %}" class="small">View all</a>
+      </div>
+      {% for script in recent_scripts %}
+        <div class="p-3 rounded-3 bg-elevated mb-2 d-flex justify-content-between align-items-center gap-2">
+          <div>
+            <div class="fw-semibold">{{ script.title }}</div>
+            <div class="small text-muted-studio">{{ script.get_script_format_display }} &middot; {{ script.duration }}</div>
+          </div>
+          <a href="{% url 'script_studio:detail' script.id %}" class="btn btn-sm btn-outline-primary">Open</a>
+        </div>
+      {% empty %}
+        <div class="text-center py-3">
+          <img src="{% static 'images/creator-scripting.svg' %}" alt="Write script illustration" width="220" height="147" loading="lazy" class="rounded-3 mb-2">
+          <p class="small text-muted-studio mb-0">No scripts written yet. <a href="{% url 'script_studio:index' %}">Open AI Script Writer</a>.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Upcoming Calendar & Creator Profile Summary -->
+  <div class="col-lg-5">
+    <div class="studio-card p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-bold mb-0"><i class="bi bi-calendar3 text-primary me-2"></i>Upcoming Content</h2>
+        <a href="{% url 'content_calendar:index' %}" class="small">Open Calendar</a>
+      </div>
+      {% for item in upcoming_entries %}
+        <div class="d-flex justify-content-between align-items-center py-2 border-bottom border-studio">
+          <div>
+            <div class="fw-semibold small">{{ item.topic }}</div>
+            <div class="small text-muted-studio">{{ item.entry_date|date:"M d" }} &middot; {{ item.get_platform_display }}</div>
+          </div>
+          <span class="badge text-bg-secondary">{{ item.get_status_display }}</span>
+        </div>
+      {% empty %}
+        <p class="small text-muted-studio mb-0">Nothing scheduled ahead. <a href="{% url 'content_calendar:index' %}">Plan your next 7 days</a>.</p>
+      {% endfor %}
+    </div>
+
+    <div class="studio-card p-4">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h5 fw-bold mb-0"><i class="bi bi-person-badge text-primary me-2"></i>Creator Profile</h2>
+        <a href="{% url 'creator_profiles:profile' %}" class="small">Edit</a>
+      </div>
+      <dl class="row small mb-0">
+        <dt class="col-5 text-muted-studio">Niche</dt>
+        <dd class="col-7">{{ profile.niche|default:"Not set" }}</dd>
+        <dt class="col-5 text-muted-studio">Style</dt>
+        <dd class="col-7">{{ profile.get_content_style_display }}</dd>
+        <dt class="col-5 text-muted-studio">Experience</dt>
+        <dd class="col-7">{{ profile.get_experience_level_display }}</dd>
+        <dt class="col-5 text-muted-studio">SEO / Captions</dt>
+        <dd class="col-7">{{ total_seo }} SEO &middot; {{ total_captions }} Captions</dd>
+      </dl>
+    </div>
+  </div>
+</div>
+{% endblock %}

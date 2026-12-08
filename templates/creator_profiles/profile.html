@@ -1,0 +1,127 @@
+{% extends "includes/app_shell.html" %}
+
+{% block title %}Creator Profile — {{ SITE_NAME }}{% endblock %}
+
+{% block app_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Creator Profile</h1>
+    <p class="text-muted-studio mb-0">Your niche, target audience, and platforms guide every AI recommendation.</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="studio-card p-4">
+      <h2 class="h5 fw-bold mb-3">Content Preferences</h2>
+      <form method="post" action="{% url 'creator_profiles:profile' %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="save_profile">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="{{ profile_form.niche.id_for_label }}" class="form-label">{{ profile_form.niche.label }}</label>
+            {{ profile_form.niche }}
+          </div>
+          <div class="col-md-6">
+            <label for="{{ profile_form.primary_language.id_for_label }}" class="form-label">{{ profile_form.primary_language.label }}</label>
+            {{ profile_form.primary_language }}
+          </div>
+          <div class="col-12">
+            <fieldset class="border border-studio rounded-3 p-3">
+              <legend class="float-none w-auto px-2 fs-6 fw-semibold mb-1">{{ profile_form.platforms.label }}</legend>
+              <div class="d-flex flex-wrap gap-3">
+                {% for checkbox in profile_form.platforms %}
+                  <div class="form-check">
+                    {{ checkbox.tag }}
+                    <label class="form-check-label" for="{{ checkbox.id_for_label }}">{{ checkbox.choice_label }}</label>
+                  </div>
+                {% endfor %}
+              </div>
+            </fieldset>
+          </div>
+          <div class="col-12">
+            <label for="{{ profile_form.target_audience.id_for_label }}" class="form-label">{{ profile_form.target_audience.label }}</label>
+            {{ profile_form.target_audience }}
+          </div>
+          <div class="col-12">
+            <fieldset class="border border-studio rounded-3 p-3">
+              <legend class="float-none w-auto px-2 fs-6 fw-semibold mb-1">{{ profile_form.content_types.label }}</legend>
+              <div class="row g-2">
+                {% for checkbox in profile_form.content_types %}
+                  <div class="col-sm-6 col-md-4">
+                    <div class="form-check">
+                      {{ checkbox.tag }}
+                      <label class="form-check-label" for="{{ checkbox.id_for_label }}">{{ checkbox.choice_label }}</label>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            </fieldset>
+          </div>
+          <div class="col-md-4">
+            <label for="{{ profile_form.preferred_duration.id_for_label }}" class="form-label">{{ profile_form.preferred_duration.label }}</label>
+            {{ profile_form.preferred_duration }}
+          </div>
+          <div class="col-md-4">
+            <label for="{{ profile_form.content_style.id_for_label }}" class="form-label">{{ profile_form.content_style.label }}</label>
+            {{ profile_form.content_style }}
+          </div>
+          <div class="col-md-4">
+            <label for="{{ profile_form.experience_level.id_for_label }}" class="form-label">{{ profile_form.experience_level.label }}</label>
+            {{ profile_form.experience_level }}
+          </div>
+          <div class="col-md-6">
+            <label for="{{ profile_form.country.id_for_label }}" class="form-label">{{ profile_form.country.label }}</label>
+            {{ profile_form.country }}
+          </div>
+          <div class="col-12">
+            <label for="{{ profile_form.bio.id_for_label }}" class="form-label">{{ profile_form.bio.label }}</label>
+            {{ profile_form.bio }}
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Save Profile Preferences</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="studio-card p-4 mb-4">
+      <h2 class="h5 fw-bold mb-3">Your Social Channels</h2>
+      <form method="post" action="{% url 'creator_profiles:profile' %}" class="mb-3">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_social">
+        <div class="mb-2">
+          <label for="{{ social_form.platform.id_for_label }}" class="form-label">Platform</label>
+          {{ social_form.platform }}
+        </div>
+        <div class="mb-2">
+          <label for="{{ social_form.handle_or_name.id_for_label }}" class="form-label">Handle / Channel Name</label>
+          {{ social_form.handle_or_name }}
+        </div>
+        <div class="mb-3">
+          <label for="{{ social_form.public_url.id_for_label }}" class="form-label">Public URL</label>
+          {{ social_form.public_url }}
+        </div>
+        <button type="submit" class="btn btn-outline-primary w-100 btn-sm">Save Social Channel</button>
+      </form>
+
+      {% for acc in social_accounts %}
+        <div class="d-flex justify-content-between align-items-center p-2 rounded-2 bg-elevated mb-2">
+          <div>
+            <div class="fw-semibold small"><i class="bi {{ acc.platform.icon_class }} me-1"></i>{{ acc.platform.name }}</div>
+            <div class="small text-muted-studio">{{ acc.handle_or_name }}</div>
+          </div>
+          <form method="post" action="{% url 'creator_profiles:profile' %}">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="delete_social">
+            <input type="hidden" name="account_id" value="{{ acc.id }}">
+            <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Remove"><i class="bi bi-trash"></i></button>
+          </form>
+        </div>
+      {% empty %}
+        <p class="small text-muted-studio mb-0">No social handles added yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

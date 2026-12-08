@@ -1,0 +1,123 @@
+{% extends "includes/app_shell.html" %}
+
+{% block title %}Content Analytics — {{ SITE_NAME }}{% endblock %}
+
+{% block app_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1"><i class="bi bi-bar-chart-line text-primary me-2"></i>Content Analytics</h1>
+    <p class="text-muted-studio mb-0">Track manual or imported post metrics and calculate verified engagement rates by reach.</p>
+  </div>
+  <form method="post" action="{% url 'analytics:index' %}" data-loading-form>
+    {% csrf_token %}
+    <input type="hidden" name="action" value="ai_analyze">
+    <button type="submit" class="btn btn-primary btn-sm" data-loading-text="Analyzing metrics...">
+      <i class="bi bi-stars me-1"></i> Run AI Performance Analysis
+    </button>
+  </form>
+</div>
+
+{% if ai_insights %}
+<div class="studio-card p-4 mb-4 border-primary small">
+  <h2 class="h5 fw-bold mb-3"><i class="bi bi-stars text-primary me-1"></i>AI Insights Based on Your Real Metrics</h2>
+  <div class="row g-3">
+    <div class="col-md-6"><strong>Top-Performing Topics:</strong><ul>{% for x in ai_insights.top_performing_topics %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    <div class="col-md-6"><strong>Observed Patterns:</strong><ul>{% for x in ai_insights.observed_patterns %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    <div class="col-md-6"><strong>Areas for Improvement:</strong><ul>{% for x in ai_insights.areas_for_improvement %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    <div class="col-md-6"><strong>Next Content Experiments:</strong><ul>{% for x in ai_insights.future_experiments %}<li>{{ x }}</li>{% endfor %}</ul></div>
+  </div>
+</div>
+{% endif %}
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="studio-card p-4">
+      <h2 class="h5 fw-bold mb-3">Log Performance Record</h2>
+      <form method="post" action="{% url 'analytics:index' %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_record">
+        <div class="row g-2">
+          {% for field in form %}
+          <div class="{% if field.name in 'views,likes,comments,shares,reach,saves' %}col-6{% else %}col-12{% endif %} mb-2">
+            <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+            {{ field }}
+          </div>
+          {% endfor %}
+        </div>
+        <button type="submit" class="btn btn-primary w-100 mt-2">Save Analytics Record</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    {% if records %}
+    <div class="studio-card p-4 mb-4">
+      <h2 class="h5 fw-bold mb-3">Performance Chart</h2>
+      <canvas id="analyticsChart" height="120"></canvas>
+    </div>
+    {% endif %}
+
+    <div class="studio-card p-4">
+      <h2 class="h5 fw-bold mb-3">Recorded Content Metrics ({{ records|length }})</h2>
+      <div class="table-responsive">
+        <table class="table align-middle small">
+          <thead>
+            <tr>
+              <th>Content</th>
+              <th>Platform</th>
+              <th>Date</th>
+              <th>Views / Reach</th>
+              <th>Eng. Rate</th>
+              <th>Source</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in records %}
+            <tr>
+              <td class="fw-semibold">{{ r.content_title }}</td>
+              <td>{{ r.get_platform_display }}</td>
+              <td class="text-nowrap">{{ r.published_date|date:"M d, Y" }}</td>
+              <td>{{ r.views|default:"—" }} / {{ r.reach|default:"—" }}</td>
+              <td>{% if r.engagement_rate_by_reach is not None %}{{ r.engagement_rate_by_reach }}%{% else %}—{% endif %}</td>
+              <td><span class="badge text-bg-light border text-dark">{{ r.get_data_source_display }}</span></td>
+              <td>
+                <form method="post" action="{% url 'analytics:delete' r.id %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                </form>
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7" class="text-center text-muted-studio py-4">No records yet. Log your first published video metrics on the left.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+{% if records %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+  (function () {
+    const ctx = document.getElementById("analyticsChart");
+    if (!ctx) return;
+    new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: {{ chart_labels_json|safe }},
+        datasets: [
+          { label: "Views", data: {{ chart_views_json|safe }}, backgroundColor: "rgba(108, 76, 232, 0.75)" },
+          { label: "Engagement Rate %", data: {{ chart_er_json|safe }}, backgroundColor: "rgba(59, 130, 246, 0.75)" }
+        ]
+      },
+      options: { responsive: true, scales: { y: { beginAtZero: true } } }
+    });
+  })();
+</script>
+{% endif %}
+{% endblock %}

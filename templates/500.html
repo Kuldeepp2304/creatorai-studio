@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Server Error — {{ SITE_NAME }}{% endblock %}
+{% block body %}
+<main class="container py-5 text-center" style="max-width: 600px;">
+  <div class="studio-card p-5">
+    <h1 class="display-4 fw-bold text-danger">500</h1>
+    <h2 class="h4 fw-bold mb-2">Something Went Wrong</h2>
+    <p class="text-muted-studio small mb-4">An unexpected error occurred on the server. Please refresh the page or return to the dashboard.</p>
+    <a href="/" class="btn btn-primary">Return Home</a>
+  </div>
+</main>
+{% endblock %}

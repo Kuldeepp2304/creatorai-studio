@@ -1,0 +1,70 @@
+{% extends "includes/app_shell.html" %}
+
+{% block title %}Competitor Research — {{ SITE_NAME }}{% endblock %}
+
+{% block app_content %}
+<div class="mb-4">
+  <h1 class="h3 fw-bold mb-1"><i class="bi bi-binoculars text-primary me-2"></i>Public Competitor Research</h1>
+  <p class="text-muted-studio mb-0">Analyze publicly accessible creator pages and public YouTube channel feeds without private scraping or invented metrics.</p>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="studio-card p-4">
+      <h2 class="h5 fw-bold mb-3">Analyze Public URL</h2>
+      <form method="post" action="{% url 'research:competitors' %}" data-loading-form>
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="{{ form.public_url.id_for_label }}" class="form-label">{{ form.public_url.label }}</label>
+          {{ form.public_url }}
+          {% if form.public_url.errors %}<div class="text-danger small mt-1">{{ form.public_url.errors.0 }}</div>{% endif %}
+        </div>
+        <button type="submit" class="btn btn-primary w-100" data-loading-text="Analyzing public page...">
+          <i class="bi bi-binoculars me-1"></i> Analyze Public Channel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    {% for rep in reports %}
+      <article class="studio-card p-4 mb-4 small">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div>
+            <h2 class="h6 fw-bold mb-1 text-break">{{ rep.title }}</h2>
+            <div class="text-muted-studio">{{ rep.data_provenance_note }}</div>
+          </div>
+          <form method="post" action="{% url 'research:delete' rep.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </div>
+
+        {% if rep.external_sources_data %}
+          <h3 class="h6 fw-bold mt-3 text-success">Publicly Observed Items</h3>
+          <ul class="mb-3">
+            {% for item in rep.external_sources_data %}
+              <li><strong>{{ item.type }}:</strong> {{ item.title }}{% if item.published_at %} ({{ item.published_at|slice:":10" }}){% endif %}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% if rep.ai_analysis_data %}
+          <div class="row g-3 bg-elevated rounded-3 p-3">
+            <div class="col-md-6"><strong>Observed Topics:</strong><ul class="mb-0">{% for x in rep.ai_analysis_data.observed_topics %}<li>{{ x }}</li>{% endfor %}</ul></div>
+            <div class="col-md-6"><strong>Content Formats:</strong><ul class="mb-0">{% for x in rep.ai_analysis_data.content_formats %}<li>{{ x }}</li>{% endfor %}</ul></div>
+            <div class="col-md-6"><strong>Potential Content Gaps:</strong><ul class="mb-0">{% for x in rep.ai_analysis_data.potential_content_gaps %}<li>{{ x }}</li>{% endfor %}</ul></div>
+            <div class="col-md-6"><strong>Actionable Takeaways:</strong><ul class="mb-0">{% for x in rep.ai_analysis_data.actionable_takeaways %}<li>{{ x }}</li>{% endfor %}</ul></div>
+          </div>
+        {% endif %}
+      </article>
+    {% empty %}
+      <div class="studio-card p-5 text-center">
+        <i class="bi bi-binoculars fs-1 text-primary mb-2 d-inline-block"></i>
+        <h2 class="h5 fw-bold">No Competitor Reports Yet</h2>
+        <p class="text-muted-studio small mb-0">Paste a public YouTube channel or creator website URL to examine public topics and content gaps.</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

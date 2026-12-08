@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Pricing — {{ SITE_NAME }}{% endblock %}
+{% block body %}
+{% include "includes/public_nav.html" %}
+<main class="container py-5">
+  <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+    <h1 class="display-6 fw-bold mb-2">Plans Built for Every Creator Stage</h1>
+    <p class="text-muted-studio">Start free with real Gemini AI tools and track your monthly usage transparently.</p>
+  </div>
+  <div class="row g-4">
+    {% for key, plan in plans.items %}
+    <div class="col-md-4">
+      <div class="studio-card p-4 h-100 d-flex flex-column {% if key == 'creator' %}border-primary{% endif %}">
+        <h2 class="h5 fw-bold">{{ plan.name }}</h2>
+        <div class="fs-3 fw-bold text-primary mb-3">{{ plan.price_label }}</div>
+        <ul class="list-unstyled small d-grid gap-2 mb-4">
+          {% for feat in plan.features %}
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>{{ feat }}</li>
+          {% endfor %}
+        </ul>
+        <a href="{% url 'accounts:register' %}" class="btn {% if key == 'creator' %}btn-primary{% else %}btn-outline-primary{% endif %} mt-auto">Choose {{ plan.name }}</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</main>
+{% include "includes/public_footer.html" %}
+{% endblock %}

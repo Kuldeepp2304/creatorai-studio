@@ -1,0 +1,17 @@
+# CreatorAI Studio - Python Dependencies
+# Compatible with Windows local development and Linux cloud hosting (Render)
+
+Django==6.1.4
+djangorestframework==3.18.3
+python-dotenv==1.2.4
+Pillow==13.0.0
+requests==2.34.2
+google-genai==3.7.0
+pydantic==2.14.4
+django-ratelimit==4.1.0
+mysqlclient==2.3.2; sys_platform == 'win32'
+PyMySQL==1.2.4
+cryptography>=41.0.5
+certifi>=2023.5.7
+gunicorn==27.0.1
+whitenoise==6.12.0

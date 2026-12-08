@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found — {{ SITE_NAME }}{% endblock %}
+{% block body %}
+{% include "includes/public_nav.html" %}
+<main class="container py-5 text-center" style="max-width: 600px;">
+  <div class="studio-card p-5">
+    <h1 class="display-4 fw-bold text-primary">404</h1>
+    <h2 class="h4 fw-bold mb-2">Page Not Found</h2>
+    <p class="text-muted-studio small mb-4">We couldn't find the page you were looking for.</p>
+    <a href="{% url 'dashboard:landing' %}" class="btn btn-primary">Return Home</a>
+  </div>
+</main>
+{% include "includes/public_footer.html" %}
+{% endblock %}

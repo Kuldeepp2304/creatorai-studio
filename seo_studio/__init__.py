@@ -1,0 +1,1 @@
+"""SEO studio application package."""

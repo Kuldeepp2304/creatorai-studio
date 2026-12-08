@@ -1,0 +1,101 @@
+{% extends "includes/app_shell.html" %}
+
+{% block title %}My Projects — {{ SITE_NAME }}{% endblock %}
+
+{% block app_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1"><i class="bi bi-folder2-open text-primary me-2"></i>My Projects</h1>
+    <p class="text-muted-studio mb-0">Organize your ideas, scripts, SEO packages, captions, and calendars into folders.</p>
+  </div>
+  <a href="{% url 'projects:saved_content' %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-bookmark-check me-1"></i>All Saved Content</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="studio-card p-4">
+      <h2 class="h5 fw-bold mb-3">New Project Folder</h2>
+      <form method="post" action="{% url 'projects:index' %}">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="mb-2 {% if field.name == 'is_pinned' %}form-check{% endif %}">
+            {% if field.name == 'is_pinned' %}
+              {{ field }}
+              <label for="{{ field.id_for_label }}" class="form-check-label">{{ field.label }}</label>
+            {% else %}
+              <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+              {{ field }}
+            {% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary w-100 mt-2">Create Project</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="studio-card p-3 mb-3">
+      <search>
+        <form method="get" class="row g-2 align-items-center">
+          <div class="col-md-5">
+            <input type="search" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Filter projects..." style="min-block-size: 36px;">
+          </div>
+          <div class="col-md-3">
+            <select name="folder" class="form-select form-select-sm" style="min-block-size: 36px;">
+              <option value="">All Folders</option>
+              {% for f in folders %}
+                <option value="{{ f }}" {% if selected_folder == f %}selected{% endif %}>{{ f }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-2">
+            <select name="status" class="form-select form-select-sm" style="min-block-size: 36px;">
+              <option value="">All Status</option>
+              <option value="active" {% if selected_status == 'active' %}selected{% endif %}>Active</option>
+              <option value="completed" {% if selected_status == 'completed' %}selected{% endif %}>Completed</option>
+              <option value="archived" {% if selected_status == 'archived' %}selected{% endif %}>Archived</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <button type="submit" class="btn btn-sm btn-primary w-100">Filter</button>
+          </div>
+        </form>
+      </search>
+    </div>
+
+    <div class="row g-3">
+      {% for proj in projects %}
+      <div class="col-md-6">
+        <div class="studio-card p-4 h-100 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <span class="badge text-bg-primary">{{ proj.folder_name }}</span>
+              <span class="badge text-bg-secondary">{{ proj.get_status_display }}</span>
+              {% if proj.is_pinned %}<span class="badge text-bg-warning">Pinned</span>{% endif %}
+            </div>
+            <form method="post" action="{% url 'projects:delete' proj.id %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </div>
+          <h3 class="h5 fw-bold mb-1">{{ proj.title }}</h3>
+          <p class="small text-muted-studio mb-2">{{ proj.description|truncatechars:100 }}</p>
+          {% if proj.tags %}
+            <div class="d-flex flex-wrap gap-1 mb-3">{% for t in proj.tags %}<span class="pill-tag">#{{ t }}</span>{% endfor %}</div>
+          {% endif %}
+          <a href="{% url 'projects:detail' proj.id %}" class="btn btn-outline-primary btn-sm mt-auto">Open Project Workspace</a>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <div class="studio-card p-5 text-center">
+          <i class="bi bi-folder2-open fs-1 text-primary mb-2 d-inline-block"></i>
+          <h3 class="h5 fw-bold">No Projects Found</h3>
+          <p class="text-muted-studio small mb-0">Create a project folder on the left to group your ideas, scripts, and SEO assets.</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

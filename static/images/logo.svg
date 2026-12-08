@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none">
+  <defs>
+    <linearGradient id="creatorai-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6C4CE8"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="11" fill="url(#creatorai-grad)"/>
+  <path d="M16.5 13.2C16.5 12.2 17.6 11.6 18.4 12.1L27.9 18.2C28.7 18.7 28.7 19.9 27.9 20.4L18.4 26.5C17.6 27 16.5 26.4 16.5 25.4V13.2Z" fill="#FFFFFF"/>
+  <circle cx="11.5" cy="14" r="2" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="11.5" cy="25" r="1.5" fill="#FFFFFF" opacity="0.75"/>
+</svg>

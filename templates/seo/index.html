@@ -1,0 +1,120 @@
+{% extends "includes/app_shell.html" %}
+
+{% block title %}AI SEO Studio — {{ SITE_NAME }}{% endblock %}
+
+{% block app_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1"><i class="bi bi-graph-up-arrow text-primary me-2"></i>AI SEO Studio</h1>
+    <p class="text-muted-studio mb-0">Platform-specific SEO recommendations &amp; title evaluation for YouTube, Instagram, and Facebook.</p>
+  </div>
+  <div class="btn-group" role="group" aria-label="Platform SEO tabs">
+    <a href="?platform=youtube" class="btn btn-sm {% if active_platform == 'youtube' %}btn-primary{% else %}btn-outline-primary{% endif %}"><i class="bi bi-youtube me-1"></i>YouTube SEO</a>
+    <a href="?platform=instagram" class="btn btn-sm {% if active_platform == 'instagram' %}btn-primary{% else %}btn-outline-primary{% endif %}"><i class="bi bi-instagram me-1"></i>Instagram SEO</a>
+    <a href="?platform=facebook" class="btn btn-sm {% if active_platform == 'facebook' %}btn-primary{% else %}btn-outline-primary{% endif %}"><i class="bi bi-facebook me-1"></i>Facebook SEO</a>
+  </div>
+</div>
+
+<div class="alert alert-light border border-studio small mb-4">
+  <i class="bi bi-info-circle text-primary me-1"></i>
+  <strong>Transparency Note:</strong> Results below are AI-generated recommendations for clarity, keywords, and structure. They do not guarantee search rankings or represent verified external search volume metrics.
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="studio-card p-4">
+      <h2 class="h5 fw-bold mb-3">Optimize for {{ active_platform|title }}</h2>
+      <form method="post" action="{% url 'seo_studio:index' %}?platform={{ active_platform }}" data-loading-form>
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+          <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors.0 }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary w-100" data-loading-text="Optimizing SEO...">
+          <i class="bi bi-stars me-1"></i> Generate SEO Package
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    {% for item in seo_results %}
+      <article class="studio-card p-4 mb-3">
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+          <div>
+            <span class="badge text-bg-primary">{{ item.get_platform_display }} SEO</span>
+            <span class="badge text-bg-light border text-dark">{{ item.data_source_label }}</span>
+            <h3 class="h5 fw-bold mt-2 mb-0">{{ item.topic }}</h3>
+          </div>
+          <div class="d-flex gap-1">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-copy-target="#seo-block-{{ item.id }}"><i class="bi bi-clipboard"></i></button>
+            <form method="post" action="{% url 'seo_studio:delete' item.id %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </div>
+        </div>
+
+        <div id="seo-block-{{ item.id }}" class="small d-grid gap-2 mt-3">
+          {% if item.generated_titles %}
+            <div><strong>Recommended Titles:</strong><ul class="mb-1">{% for t in item.generated_titles %}<li>{{ t }}</li>{% endfor %}</ul></div>
+          {% endif %}
+          {% if item.opening_caption %}
+            <div><strong>Opening Caption:</strong> {{ item.opening_caption }}</div>
+          {% endif %}
+          <div><strong>Description / Caption:</strong><div class="p-2 rounded-2 bg-elevated mt-1">{{ item.description }}</div></div>
+          {% if item.thumbnail_text or item.cover_text %}
+            <div><strong>Thumbnail / Cover Text:</strong> <span class="pill-tag">{{ item.thumbnail_text|default:item.cover_text }}</span></div>
+          {% endif %}
+          {% if item.keywords %}
+            <div><strong>Keywords:</strong> {{ item.keywords|join:", " }}</div>
+          {% endif %}
+          {% if item.tags %}
+            <div><strong>Video Tags:</strong> {{ item.tags|join:", " }}</div>
+          {% endif %}
+          {% if item.search_phrases %}
+            <div><strong>Search Phrases:</strong> {{ item.search_phrases|join:", " }}</div>
+          {% endif %}
+          {% if item.chapters %}
+            <div><strong>Suggested Chapters:</strong><ul class="mb-1">{% for c in item.chapters %}<li>{{ c }}</li>{% endfor %}</ul></div>
+          {% endif %}
+          {% if item.engagement_questions %}
+            <div><strong>Engagement Questions:</strong><ul class="mb-1">{% for q in item.engagement_questions %}<li>{{ q }}</li>{% endfor %}</ul></div>
+          {% endif %}
+          {% if item.hashtags %}
+            <div><strong>Hashtags:</strong> {{ item.hashtags|join:" " }}</div>
+          {% endif %}
+          {% if item.cta %}
+            <div><strong>CTA:</strong> {{ item.cta }}</div>
+          {% endif %}
+        </div>
+
+        {% if item.title_analysis %}
+        <div class="mt-3 p-3 rounded-3 bg-elevated border border-studio small">
+          <div class="fw-bold mb-2"><i class="bi bi-check2-square text-primary me-1"></i>Title Analysis: "{{ item.title_analysis.analyzed_title }}"</div>
+          <div class="row g-2">
+            <div class="col-sm-4"><strong>Relevance:</strong> {{ item.title_analysis.relevance_score }}</div>
+            <div class="col-sm-4"><strong>Clarity:</strong> {{ item.title_analysis.clarity_score }}</div>
+            <div class="col-sm-4"><strong>Readability:</strong> {{ item.title_analysis.readability_score }}</div>
+            <div class="col-sm-6"><strong>Search Intent:</strong> {{ item.title_analysis.search_intent }}</div>
+            <div class="col-sm-6"><strong>Audience Relevance:</strong> {{ item.title_analysis.audience_relevance }}</div>
+          </div>
+          {% if item.title_analysis.improvement_tips %}
+            <ul class="mt-2 mb-0">{% for tip in item.title_analysis.improvement_tips %}<li>{{ tip }}</li>{% endfor %}</ul>
+          {% endif %}
+        </div>
+        {% endif %}
+      </article>
+    {% empty %}
+      <div class="studio-card p-5 text-center">
+        <i class="bi bi-graph-up-arrow fs-1 text-primary mb-2 d-inline-block"></i>
+        <h3 class="h5 fw-bold">No {{ active_platform|title }} SEO Results Yet</h3>
+        <p class="text-muted-studio small mb-0">Enter your topic on the left to generate titles, descriptions, keywords, and title analysis.</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

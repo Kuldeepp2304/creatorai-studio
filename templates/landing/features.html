@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Features — {{ SITE_NAME }}{% endblock %}
+{% block body %}
+{% include "includes/public_nav.html" %}
+<main class="container py-5">
+  <div class="row align-items-center g-4 mb-5">
+    <div class="col-lg-6">
+      <span class="pill-tag mb-2"><i class="bi bi-stars text-primary"></i> Complete Creator Toolkit</span>
+      <h1 class="display-6 fw-bold mb-3">Every Tool in <span class="text-gradient">{{ SITE_NAME }}</span></h1>
+      <p class="text-muted-studio mb-4">Explore our modular AI tools designed to take you from first idea to published content across YouTube, Instagram, and Facebook.</p>
+      <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg px-4">Start Creating Free</a>
+    </div>
+    <div class="col-lg-6">
+      <div class="artwork-frame p-2">
+        <img src="{% static 'images/creator-scripting.svg' %}" alt="CreatorAI Studio script and storyboard workflow" width="600" height="400" fetchpriority="high" class="rounded-4">
+      </div>
+    </div>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-4"><div class="studio-card studio-card-hover p-4 h-100"><div class="feature-icon-grad mb-3"><i class="bi bi-lightbulb"></i></div><h2 class="h5 fw-bold">AI Idea Generator</h2><p class="small text-muted-studio mb-0">Generate hooks, concepts, thumbnail angles, and convert any idea directly into a full script.</p></div></div>
+    <div class="col-md-6 col-lg-4"><div class="studio-card studio-card-hover p-4 h-100"><div class="feature-icon-grad mb-3"><i class="bi bi-file-earmark-text"></i></div><h2 class="h5 fw-bold">AI Script Writer</h2><p class="small text-muted-studio mb-0">12 formats including Comedy, Educational, Tutorials, Vlogs, Reviews, Reels, and Shorts.</p></div></div>
+    <div class="col-md-6 col-lg-4"><div class="studio-card studio-card-hover p-4 h-100"><div class="feature-icon-grad mb-3"><i class="bi bi-graph-up-arrow"></i></div><h2 class="h5 fw-bold">AI SEO &amp; Keyword Studio</h2><p class="small text-muted-studio mb-0">Separate SEO workflows for YouTube, Instagram, and Facebook with title readability analysis.</p></div></div>
+    <div class="col-md-6 col-lg-4"><div class="studio-card studio-card-hover p-4 h-100"><div class="feature-icon-grad mb-3"><i class="bi bi-chat-quote"></i></div><h2 class="h5 fw-bold">Caption &amp; Hashtag Generator</h2><p class="small text-muted-studio mb-0">8 caption styles, CTA ideas, emoji suggestions, and categorized broad/niche/community hashtags.</p></div></div>
+    <div class="col-md-6 col-lg-4"><div class="studio-card studio-card-hover p-4 h-100"><div class="feature-icon-grad mb-3"><i class="bi bi-layers"></i></div><h2 class="h5 fw-bold">Multi-Platform Generator</h2><p class="small text-muted-studio mb-0">Turn one topic into tailored YouTube, Instagram, and Facebook content packages at once.</p></div></div>
+    <div class="col-md-6 col-lg-4"><div class="studio-card studio-card-hover p-4 h-100"><div class="feature-icon-grad mb-3"><i class="bi bi-calendar3"></i></div><h2 class="h5 fw-bold">Thumbnail Studio &amp; Calendar</h2><p class="small text-muted-studio mb-0">Thumbnail headline ideas, color palettes, image prompts, and 7/15/30-day content calendars.</p></div></div>
+  </div>
+</main>
+{% include "includes/public_footer.html" %}
+{% endblock %}

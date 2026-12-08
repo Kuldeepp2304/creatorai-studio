@@ -1,0 +1,104 @@
+{% extends "includes/app_shell.html" %}
+
+{% block title %}AI Creator Assistant — {{ SITE_NAME }}{% endblock %}
+
+{% block app_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1"><i class="bi bi-stars text-primary me-2"></i>AI Creator Assistant</h1>
+    <p class="text-muted-studio mb-0">Brainstorm ideas, refine hooks, adapt scripts, or build strategy in conversation.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <form method="post" action="{% url 'ai_tools:assistant' %}">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="toggle_context">
+      <input type="hidden" name="conversation_id" value="{{ active_conv.id }}">
+      <button type="submit" class="btn btn-sm {% if active_conv.use_saved_projects_context %}btn-success{% else %}btn-outline-secondary{% endif %}">
+        <i class="bi bi-folder2-open me-1"></i>
+        Saved Projects Context: {% if active_conv.use_saved_projects_context %}ON{% else %}OFF{% endif %}
+      </button>
+    </form>
+    <form method="post" action="{% url 'ai_tools:assistant' %}">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="new_chat">
+      <button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i>New Chat</button>
+    </form>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-3">
+    <div class="studio-card p-3">
+      <h2 class="h6 fw-bold mb-2">Conversations</h2>
+      <div class="d-grid gap-1">
+        {% for conv in conversations %}
+          <a href="?c={{ conv.id }}" class="sidebar-link {% if conv.id == active_conv.id %}active{% endif %} text-truncate">
+            <i class="bi bi-chat-left-text"></i>
+            <span class="text-truncate">{{ conv.title }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-9">
+    <div class="studio-card p-4 d-flex flex-column" style="min-block-size: 520px;">
+      <div class="d-flex justify-content-between align-items-center border-bottom border-studio pb-2 mb-3">
+        <span class="fw-bold">{{ active_conv.title }}</span>
+        <form method="post" action="{% url 'ai_tools:assistant' %}">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="delete_chat">
+          <input type="hidden" name="conversation_id" value="{{ active_conv.id }}">
+          <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete chat"><i class="bi bi-trash"></i></button>
+        </form>
+      </div>
+
+      <div class="flex-grow-1 overflow-y-auto d-flex flex-column gap-3 mb-3 pe-1" style="max-block-size: 460px;">
+        {% for msg in chat_messages %}
+          <div class="d-flex {% if msg.role == 'user' %}justify-content-end{% else %}justify-content-start{% endif %}">
+            <div class="{% if msg.role == 'user' %}chat-bubble-user{% else %}chat-bubble-assistant{% endif %} small">
+              {{ msg.content }}
+            </div>
+          </div>
+        {% empty %}
+          <div class="text-center my-auto py-4">
+            <p class="text-muted-studio small mb-3">Try one of these creator prompts to get started:</p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              {% for starter in starter_prompts %}
+                <button type="button" class="btn btn-sm btn-soft-primary starter-prompt-btn" data-prompt="{{ starter }}">{{ starter }}</button>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <form method="post" action="{% url 'ai_tools:assistant' %}" class="mt-auto" data-loading-form id="assistant-form">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="send_message">
+        <input type="hidden" name="conversation_id" value="{{ active_conv.id }}">
+        <div class="input-group">
+          <label for="assistant-prompt" class="visually-hidden-studio">Message AI Assistant</label>
+          <textarea id="assistant-prompt" name="prompt" class="form-control" rows="2" placeholder="Ask for ideas, hooks, scripts, calendar plans, or video improvements..." required></textarea>
+          <button type="submit" class="btn btn-primary px-4" data-loading-text="Thinking...">
+            <i class="bi bi-send"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  document.querySelectorAll(".starter-prompt-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const box = document.getElementById("assistant-prompt");
+      if (box) {
+        box.value = btn.getAttribute("data-prompt");
+        box.focus();
+      }
+    });
+  });
+</script>
+{% endblock %}

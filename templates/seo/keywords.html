@@ -1,0 +1,60 @@
+{% extends "includes/app_shell.html" %}
+
+{% block title %}Keyword Research — {{ SITE_NAME }}{% endblock %}
+
+{% block app_content %}
+<div class="mb-4">
+  <h1 class="h3 fw-bold mb-1"><i class="bi bi-key text-primary me-2"></i>Keyword Research</h1>
+  <p class="text-muted-studio mb-0">Discover primary keywords, long-tail search phrases, and audience questions for your niche.</p>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="studio-card p-4">
+      <h2 class="h5 fw-bold mb-3">Research Seed Topic</h2>
+      <form method="post" action="{% url 'seo_studio:keywords' %}" data-loading-form>
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+          <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+          {{ field }}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary w-100" data-loading-text="Researching keywords...">
+          <i class="bi bi-stars me-1"></i> Find Keywords
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    {% for res in researches %}
+      <article class="studio-card p-4 mb-3 small">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div>
+            <span class="badge text-bg-primary">{{ res.get_platform_display }}</span>
+            <span class="badge text-bg-light border text-dark">{{ res.data_source_label }}</span>
+            <h2 class="h5 fw-bold mt-2 mb-0">{{ res.seed_topic }}</h2>
+          </div>
+          <form method="post" action="{% url 'seo_studio:delete_keyword' res.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </div>
+        <div class="row g-3 mt-1">
+          <div class="col-md-6"><strong>Primary Keywords:</strong><div class="d-flex flex-wrap gap-1 mt-1">{% for k in res.primary_keywords %}<span class="pill-tag">{{ k }}</span>{% endfor %}</div></div>
+          <div class="col-md-6"><strong>Long-Tail Keywords:</strong><div class="d-flex flex-wrap gap-1 mt-1">{% for k in res.long_tail_keywords %}<span class="pill-tag">{{ k }}</span>{% endfor %}</div></div>
+          <div class="col-md-6"><strong>Audience Questions:</strong><ul class="mt-1 mb-0">{% for q in res.question_keywords %}<li>{{ q }}</li>{% endfor %}</ul></div>
+          <div class="col-md-6"><strong>Content Angles:</strong><ul class="mt-1 mb-0">{% for a in res.content_angles %}<li>{{ a }}</li>{% endfor %}</ul></div>
+        </div>
+      </article>
+    {% empty %}
+      <div class="studio-card p-5 text-center">
+        <i class="bi bi-key fs-1 text-primary mb-2 d-inline-block"></i>
+        <h2 class="h5 fw-bold">No Keyword Reports Yet</h2>
+        <p class="text-muted-studio small mb-0">Enter a seed topic to generate keyword clusters without fabricated search volumes.</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

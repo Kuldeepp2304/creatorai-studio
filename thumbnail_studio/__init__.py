@@ -1,0 +1,1 @@
+"""Thumbnail studio application package."""
