@@ -122,7 +122,7 @@ else:
 
     DATABASES = {
         "default": {
-            "ENGINE": "django.db.backends.mysql",
+            "ENGINE": "config.db_mysql_compat",
             "NAME": os.environ.get("DB_NAME", "creatorai_db"),
             "USER": os.environ.get("DB_USER", "creatorai_user"),
             "PASSWORD": os.environ.get("DB_PASSWORD", ""),

@@ -16,6 +16,16 @@ class AuthenticationAndOnboardingTests(TestCase):
             row = cursor.fetchone()
         self.assertEqual(row[0], 1)
 
+    def test_tidb_mysql_compat_version_check(self):
+        from types import SimpleNamespace
+        from config.db_mysql_compat.base import DatabaseFeatures
+
+        fake_tidb = SimpleNamespace(mysql_is_mariadb=False, mysql_server_info="8.0.11-TiDB-v8.1.0", settings_dict={"OPTIONS": {}})
+        self.assertEqual(DatabaseFeatures(fake_tidb).minimum_database_version, (8, 0, 11))
+
+        fake_mysql = SimpleNamespace(mysql_is_mariadb=False, mysql_server_info="8.4.9", settings_dict={"OPTIONS": {}})
+        self.assertEqual(DatabaseFeatures(fake_mysql).minimum_database_version, (8, 4))
+
     def test_public_pages_load(self):
         for name in [
             "dashboard:landing",
